@@ -664,6 +664,25 @@ namespace QuanLyQuanCaPhe
 
         private void InitializeChatBot()
         {
+            // Thêm nút cài đặt vào tiêu đề ChatBot
+            Button btnConfigAI = new Button();
+            btnConfigAI.Text = "⚙";
+            btnConfigAI.Size = new Size(30, 30);
+            btnConfigAI.Location = new Point(pnlChatBot.Width - 40, 3);
+            btnConfigAI.FlatStyle = FlatStyle.Flat;
+            btnConfigAI.FlatAppearance.BorderSize = 0;
+            btnConfigAI.BackColor = Color.SaddleBrown;
+            btnConfigAI.ForeColor = Color.White;
+            btnConfigAI.Cursor = Cursors.Hand;
+            btnConfigAI.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnConfigAI.Click += (s, e) =>
+            {
+                fConfigAI f = new fConfigAI();
+                f.ShowDialog();
+            };
+            pnlChatBot.Controls.Add(btnConfigAI);
+            btnConfigAI.BringToFront();
+
             txtChatInput.KeyPress += (s, e) =>
             {
                 if (e.KeyChar == (char)Keys.Enter)

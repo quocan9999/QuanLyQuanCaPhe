@@ -15,8 +15,40 @@ namespace QuanLyQuanCaPhe.Class
         private static readonly HttpClient httpClient = new HttpClient();
 
         // Lấy tại: https://makersuite.google.com/app/apikey
-        // Thay YOUR_API_KEY bằng API key thực tế của bạn
-        private const string GEMINI_API_KEY = "YOUR_API_KEY";
+        private static string GEMINI_API_KEY 
+        {
+            get
+            {
+                return GetApiKeyFromEnv();
+            }
+        }
+
+        private static string GetApiKeyFromEnv()
+        {
+            try
+            {
+                string envPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ".env");
+                
+                if (!System.IO.File.Exists(envPath))
+                {
+                    envPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", ".env");
+                }
+
+                if (System.IO.File.Exists(envPath))
+                {
+                    string[] lines = System.IO.File.ReadAllLines(envPath);
+                    foreach (string line in lines)
+                    {
+                        if (line.StartsWith("GEMINI_API_KEY="))
+                        {
+                            return line.Replace("GEMINI_API_KEY=", "").Trim();
+                        }
+                    }
+                }
+            }
+            catch { }
+            return "YOUR_API_KEY"; // Giá trị mặc định nếu lỗi
+        }
 
         // Gemini API endpoint
         private const string API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";

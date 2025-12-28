@@ -367,3 +367,9 @@ Database/newquery.sql
 
 .github/copilot-instructions.md
 .agent/rules/code-style-quanlycoffee.md
+
+# API Keys and Secrets
+.env
+**/bin/*/.env
+**/obj/*/.env
+*.env
