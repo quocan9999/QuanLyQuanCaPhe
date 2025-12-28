@@ -214,27 +214,23 @@ private DataProvider()
 3. Click **"Create API Key"** để tạo key mới
 4. **Copy API Key** đã được tạo (dạng `AIzaSy...`)
 
-> 💡 **Lưu ý:** API Key miễn phí có giới hạn 60 requests/phút, đủ dùng cho mục đích học tập.
+> 💡 **Lưu ý:** API Key miễn phí có giới hạn 60 requests/phút.
 
 ### 📝 Bước 2: Cập nhật API Key vào Project
 
-Mở file `QuanLyQuanCaPhe/Class/AIService.cs`, tìm đến **dòng 19** và thay thế:
+Bạn có thể cập nhật API Key trực tiếp thông qua giao diện ứng dụng:
 
-```csharp
-// Dòng 19 trong AIService.cs
-// TRƯỚC:
-private const string GEMINI_API_KEY = "YOUR_API_KEY";
-
-// SAU: (thay bằng API key thực của bạn)
-private const string GEMINI_API_KEY = "AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxxx";
-```
+1. Build và chạy ứng dụng.
+2. Đăng nhập vào hệ thống (mặc định: `admin` / `admin`).
+3. Tại giao diện chính, tìm khung **"Trợ lý AI Gợi Ý Món"**.
+4. Click vào biểu tượng **Cài đặt (⚙️)** ở góc trên bên phải khung chat.
+5. Dán API Key của bạn vào ô nhập liệu.
+6. (Tùy chọn) Nhấn **Kiểm tra** để xác minh Key hoạt động.
+7. Nhấn **Lưu** để hoàn tất.
 
 ### ✅ Bước 3: Kiểm tra kết nối
 
-1. Build và chạy ứng dụng
-2. Đăng nhập vào hệ thống
-3. Tại giao diện chính, tìm giao diện **"Trợ lý AI"**
-4. Thử gửi tin nhắn để kiểm tra AI phản hồi
+1. Sau khi lưu Key, thử gửi tin nhắn cho AI để kiểm tra phản hồi.
 
 ### 🔧 Khắc phục lỗi thường gặp
 
