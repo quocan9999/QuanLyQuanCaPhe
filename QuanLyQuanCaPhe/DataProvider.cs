@@ -15,11 +15,43 @@ namespace QuanLyQuanCaPhe
         private static DataProvider instance;
         private readonly string connectionString;
 
+        // Danh sách các SQL Server instance phổ biến để thử kết nối
+        private static readonly string[] SqlServerInstances = { ".", ".\\SQLEXPRESS", "localhost", "localhost\\SQLEXPRESS" };
+
         // Constructor private để đảm bảo Singleton pattern
         private DataProvider()
         {
-            connectionString = @"Data Source = .; Initial Catalog = QuanLyCaPhe; Integrated Security = True; TrustServerCertificate = True";
-            //connectionString = @"Data Source = .\SQLEXPRESS; Initial Catalog = QuanLyCaPhe; Integrated Security = True; TrustServerCertificate = True";
+            connectionString = AutoDetectConnectionString();
+        }
+
+        /// <summary>
+        /// Tự động phát hiện SQL Server instance và trả về connection string phù hợp
+        /// Thử kết nối lần lượt với các instance phổ biến cho đến khi thành công
+        /// </summary>
+        /// <returns>Connection string hợp lệ</returns>
+        private string AutoDetectConnectionString()
+        {
+            foreach (string server in SqlServerInstances)
+            {
+                string connStr = $@"Data Source = {server}; Initial Catalog = QuanLyCaPhe; Integrated Security = True; TrustServerCertificate = True";
+                try
+                {
+                    using (var conn = new SqlConnection(connStr))
+                    {
+                        conn.Open();
+                        // Kết nối thành công, trả về connection string này
+                        return connStr;
+                    }
+                }
+                catch
+                {
+                    // Thử instance tiếp theo nếu kết nối thất bại
+                    continue;
+                }
+            }
+
+            // Nếu không kết nối được instance nào, trả về mặc định (sẽ báo lỗi khi sử dụng)
+            return $@"Data Source = .; Initial Catalog = QuanLyCaPhe; Integrated Security = True; TrustServerCertificate = True";
         }
 
         /// <summary>
