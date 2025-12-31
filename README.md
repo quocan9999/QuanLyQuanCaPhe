@@ -5,30 +5,29 @@
 ![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.8-purple?style=for-the-badge&logo=dotnet)
 ![SQL Server](https://img.shields.io/badge/SQL%20Server-2012+-red?style=for-the-badge&logo=microsoftsqlserver)
 ![Windows Forms](https://img.shields.io/badge/Windows%20Forms-Desktop-blue?style=for-the-badge&logo=windows)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-**Ứng dụng quản lý quán cà phê hoàn chỉnh được xây dựng bằng C# Windows Forms và SQL Server**
+**Ứng dụng quản lý quán cà phê được xây dựng bằng C# Windows Forms và SQL Server**
 
-[Tính năng](#-tính-năng-chính) • [Cài đặt](#-hướng-dẫn-cài-đặt) • [Cấu hình](#%EF%B8%8F-cấu-hình-connection-string) • [AI Chatbot](#-cấu-hình-gemini-api-key-chatbot-ai) • [Sử dụng](#-hướng-dẫn-sử-dụng) • [Cấu trúc](#-cấu-trúc-project)
+[Tính năng](#-tính-năng-chính) • [Cài đặt](#-hướng-dẫn-cài-đặt) • [Cấu hình](#%EF%B8%8F-cấu-hình-connection-string) • [AI Chatbot](#-cấu-hình-gemini-api-key-chatbot-ai)
 
 </div>
 
 ---
 
-## 📋 Giới thiệu
+## Giới thiệu
 
 Hệ thống Quản Lý Quán Cà Phê là một ứng dụng desktop được phát triển nhằm hỗ trợ quản lý các hoạt động kinh doanh của quán cà phê một cách hiệu quả. Ứng dụng cung cấp đầy đủ các chức năng từ quản lý order, thanh toán, quản lý sản phẩm đến báo cáo doanh thu.
 
-## ✨ Tính năng chính
+## Tính năng chính
 
-### 🔐 Xác thực & Phân quyền
+### Xác thực & phân quyền
 | Tính năng | Mô tả |
 |-----------|-------|
 | **Đăng nhập** | Xác thực người dùng với mã hóa mật khẩu |
 | **Phân quyền** | Phân quyền Admin/Nhân viên với các chức năng riêng biệt |
 | **Xem thông tin cá nhân** | Nhân viên xem được thông tin hồ sơ của mình |
 
-### 🛒 Nghiệp vụ bán hàng
+### Nghiệp vụ bán hàng
 | Tính năng | Mô tả |
 |-----------|-------|
 | **Đặt món (Order)** | Tạo order cho từng bàn, thêm/xóa/sửa số lượng món |
@@ -36,7 +35,7 @@ Hệ thống Quản Lý Quán Cà Phê là một ứng dụng desktop được p
 | **Thanh toán** | Xử lý thanh toán với hỗ trợ giảm giá theo % hoặc tiền mặt |
 | **In hóa đơn** | Xuất hóa đơn tạm bằng Crystal Reports |
 
-### 📦 Quản lý dữ liệu (Admin)
+### Quản lý
 | Tính năng | Mô tả |
 |-----------|-------|
 | **Quản lý sản phẩm** | Thêm, sửa, xóa sản phẩm với trạng thái còn bán/tạm ngưng |
@@ -45,13 +44,13 @@ Hệ thống Quản Lý Quán Cà Phê là một ứng dụng desktop được p
 | **Quản lý nhân viên** | Xem và cập nhật thông tin nhân viên |
 | **Quản lý tài khoản** | Thêm, sửa, khóa/mở khóa tài khoản người dùng |
 
-### 📊 Báo cáo & Thống kê (Admin)
+### Báo cáo & thống kê
 | Tính năng | Mô tả |
 |-----------|-------|
 | **Báo cáo doanh thu** | Thống kê doanh thu theo khoảng thời gian, xuất báo cáo Crystal Reports |
 | **Báo cáo bán chạy** | Xem top 10 sản phẩm bán chạy nhất |
 
-### 🤖 Trợ lý AI gợi ý món (Gemini API)
+### Trợ lý AI gợi ý món
 | Tính năng | Mô tả |
 |-----------|-------|
 | **Chat AI gợi ý món** | Trợ lý AI hỗ trợ nhân viên tư vấn món cho khách hàng |
@@ -60,14 +59,7 @@ Hệ thống Quản Lý Quán Cà Phê là một ứng dụng desktop được p
 | **Món lợi nhuận cao** | Gợi ý món có doanh thu cao cho quán |
 | **Món theo thời gian** | Đề xuất món phù hợp theo buổi sáng/trưa/chiều/tối |
 
-### ⚙️ Tính năng tự động (Database Trigger)
-| Tính năng | Mô tả |
-|-----------|-------|
-| **Tự động tạo hồ sơ nhân viên** | Khi tạo tài khoản mới, hệ thống tự động tạo hồ sơ nhân viên |
-| **Đồng bộ trạng thái** | Khi khóa/mở tài khoản, trạng thái nhân viên được cập nhật tương ứng |
-| **Cập nhật trạng thái bàn** | Tự động chuyển trạng thái bàn khi có order/thanh toán |
-
-## 🛠️ Yêu cầu hệ thống
+## Yêu cầu hệ thống
 
 - **Hệ điều hành:** Windows 10/11
 - **Framework:** .NET Framework 4.8
@@ -76,7 +68,7 @@ Hệ thống Quản Lý Quán Cà Phê là một ứng dụng desktop được p
 - **Công cụ:** SQL Server Management Studio (SSMS)
 - **Reporting Tool:** Crystal Reports (cần thiết cho chức năng báo cáo và in hóa đơn)
 
-## 📥 Hướng dẫn cài đặt
+## Hướng dẫn cài đặt
 
 ### Bước 1: Clone Repository
 
@@ -110,7 +102,7 @@ cd QuanLyQuanCaPhe
 
 ### Bước 3: Cấu hình Connection String
 
-> ⚠️ **QUAN TRỌNG:** Đây là bước bắt buộc nếu ứng dụng báo lỗi kết nối database!
+> **QUAN TRỌNG:** Đây là bước bắt buộc nếu ứng dụng báo lỗi kết nối database!
 
 Chi tiết xem phần [Cấu hình Connection String](#%EF%B8%8F-cấu-hình-connection-string) bên dưới.
 
@@ -122,9 +114,9 @@ Chi tiết xem phần [Cấu hình Connection String](#%EF%B8%8F-cấu-hình-con
 
 ---
 
-## ⚙️ Cấu hình Connection String
+## Cấu hình Connection String
 
-### 🔍 Xác định tên Server SQL của bạn
+### Xác định tên Server SQL của bạn
 
 1. Mở **SQL Server Management Studio (SSMS)**
 2. Trong cửa sổ **Connect to Server**, ghi nhớ giá trị **Server name**
@@ -137,7 +129,7 @@ Chi tiết xem phần [Cấu hình Connection String](#%EF%B8%8F-cấu-hình-con
    - `(localdb)\MSSQLLocalDB` → LocalDB
    - `DESKTOP-XXXXX\SQLEXPRESS` → Tên máy cụ thể
 
-### 📝 Cập nhật Connection String
+### Cập nhật Connection String
 
 Mở file `QuanLyQuanCaPhe/DataProvider.cs`, tìm đến **dòng 21** và cập nhật:
 
@@ -150,7 +142,7 @@ private DataProvider()
 }
 ```
 
-### 📌 Các ví dụ cụ thể
+### Các ví dụ cụ thể
 
 | Loại SQL Server | Connection String |
 |-----------------|-------------------|
@@ -159,7 +151,7 @@ private DataProvider()
 | **LocalDB** | `Data Source = (localdb)\MSSQLLocalDB; Initial Catalog = QuanLyCaPhe; Integrated Security = True; TrustServerCertificate = True` |
 | **Tên máy cụ thể** | `Data Source = DESKTOP-ABC123\SQLEXPRESS; Initial Catalog = QuanLyCaPhe; Integrated Security = True; TrustServerCertificate = True` |
 
-### 🔧 Khắc phục lỗi kết nối thường gặp
+### Khắc phục lỗi kết nối thường gặp
 
 <details>
 <summary><b>❌ Lỗi: "A network-related or instance-specific error occurred..."</b></summary>
@@ -203,20 +195,20 @@ private DataProvider()
 
 ---
 
-## 🤖 Cấu hình Gemini API Key (Chatbot AI)
+## Cấu hình Gemini API Key (Chatbot AI)
 
-> ⚠️ **QUAN TRỌNG:** Để sử dụng tính năng **Trợ lý AI gợi ý món**, bạn cần có API Key của Google Gemini.
+> **QUAN TRỌNG:** Để sử dụng tính năng **Trợ lý AI gợi ý món**, bạn cần có API Key của Google Gemini.
 
-### 🔑 Bước 1: Lấy API Key miễn phí
+### Bước 1: Lấy API Key miễn phí
 
 1. Truy cập **Google AI Studio**: [https://makersuite.google.com/app/apikey](https://makersuite.google.com/app/apikey)
 2. Đăng nhập bằng tài khoản Google
 3. Click **"Create API Key"** để tạo key mới
 4. **Copy API Key** đã được tạo (dạng `AIzaSy...`)
 
-> 💡 **Lưu ý:** API Key miễn phí có giới hạn 60 requests/phút, đủ dùng cho mục đích học tập.
+> **Lưu ý:** API Key miễn phí có giới hạn 60 requests/phút, đủ dùng cho mục đích học tập.
 
-### 📝 Bước 2: Cập nhật API Key vào Project
+### Bước 2: Cập nhật API Key vào Project
 
 Mở file `QuanLyQuanCaPhe/Class/AIService.cs`, tìm đến **dòng 19** và thay thế:
 
@@ -229,14 +221,14 @@ private const string GEMINI_API_KEY = "YOUR_API_KEY";
 private const string GEMINI_API_KEY = "AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxxx";
 ```
 
-### ✅ Bước 3: Kiểm tra kết nối
+### Bước 3: Kiểm tra kết nối
 
 1. Build và chạy ứng dụng
 2. Đăng nhập vào hệ thống
 3. Tại giao diện chính, tìm giao diện **"Trợ lý AI"**
 4. Thử gửi tin nhắn để kiểm tra AI phản hồi
 
-### 🔧 Khắc phục lỗi thường gặp
+### Khắc phục lỗi thường gặp
 
 <details>
 <summary><b>❌ Lỗi: "Lỗi API (HTTP 400)" hoặc "API key not valid"</b></summary>
@@ -278,34 +270,14 @@ private const string GEMINI_API_KEY = "AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxxx";
 
 ## 📖 Hướng dẫn sử dụng
 
-### 🔐 Đăng nhập
+### Đăng nhập
 
 Sử dụng tài khoản mặc định:
 - **Tên đăng nhập:** `admin`
 - **Mật khẩu:** `admin`
-
-### 🖥️ Giao diện chính
-
-Sau khi đăng nhập thành công, bạn sẽ thấy giao diện chính với:
-- **Sidebar bên trái:** Menu các chức năng
-- **Khu vực chính:** Hiển thị sơ đồ bàn của quán
-
-### 📝 Quy trình đặt món
-
-1. Click vào bàn trống (màu xanh) để mở form Order
-2. Chọn món từ danh sách sản phẩm
-3. Nhập số lượng và click "Thêm"
-4. Khi khách thanh toán, click "Thanh toán"
-5. Áp dụng giảm giá (nếu có) và xác nhận
-
-### 📊 Xem báo cáo
-
-- **Báo cáo doanh thu:** Menu → Báo cáo → Doanh thu
-- **Món bán chạy:** Menu → Báo cáo → Bán chạy
-
 ---
 
-## 📁 Cấu trúc Project
+## Cấu trúc Project
 
 ```
 QuanLyQuanCaPhe/
@@ -346,56 +318,12 @@ QuanLyQuanCaPhe/
 ├── 📄 rptBaoCaoDoanhThu.rpt     # Crystal Report - Báo cáo doanh thu
 └── 📄 App.config                # Cấu hình ứng dụng
 ```
-
 ---
 
-## 🗃️ Database Schema
-
-### Các bảng chính
-
-| Bảng | Mô tả |
-|------|-------|
-| `TaiKhoan` | Thông tin tài khoản người dùng |
-| `DanhMuc` | Danh mục sản phẩm |
-| `Mon` | Thông tin các món/sản phẩm |
-| `Ban` | Thông tin các bàn |
-| `HoaDon` | Hóa đơn bán hàng |
-| `ChiTietHoaDon` | Chi tiết từng hóa đơn |
-
-### Stored Procedures
-
-| Procedure | Chức năng |
-|-----------|-----------|
-| `usp_Login` | Xác thực đăng nhập |
-| `usp_InHoaDon` | Lấy dữ liệu in hóa đơn |
-| `sp_ThanhToanDayDu` | Xử lý thanh toán |
-| `sp_TinhTienBan` | Tính tiền cho bàn |
-
----
-
-## 🤝 Đóng góp
-
-Mọi đóng góp đều được hoan nghênh! Vui lòng:
-
-1. Fork repository
-2. Tạo branch mới (`git checkout -b feature/TinhNangMoi`)
-3. Commit thay đổi (`git commit -m 'Thêm tính năng mới'`)
-4. Push lên branch (`git push origin feature/TinhNangMoi`)
-5. Tạo Pull Request
-
----
-
-## 📝 License
-
-Dự án này được phát hành dưới giấy phép [MIT License](LICENSE).
-
----
-
-## 👥 Tác giả
+## Tác giả
 
 - **Sinh viên:** Trường Đại học Công Thương TP.HCM (HUIT)
 - **Môn học:** Công nghệ .NET
-- **Học kỳ:** HK5 - 2024
 
 ---
 
