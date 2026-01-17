@@ -200,15 +200,38 @@ namespace QuanLyQuanCaPhe
                 return;
             }
 
-            decimal giaTriGiam = 0;
-            decimal.TryParse(txtGiamGia.Text.Replace(",", ""), out giaTriGiam);
+            try
+            {
+                decimal giaTriGiam = 0;
+                decimal.TryParse(txtGiamGia.Text.Replace(",", ""), out giaTriGiam);
 
-            int loaiGiam = cboLoaiGiamGia.SelectedIndex;
+                int loaiGiam = cboLoaiGiamGia.SelectedIndex;
 
-            // truyền dữ liệu sang fInHoaDon
-            fInHoaDon formIn = new fInHoaDon(idBan, giaTriGiam, loaiGiam);
+                // truyền dữ liệu sang fInHoaDon
+                fInHoaDon formIn = new fInHoaDon(idBan, giaTriGiam, loaiGiam);
 
-            formIn.ShowDialog();
+                formIn.ShowDialog();
+            }
+            catch (TypeInitializationException)
+            {
+                MessageBox.Show("Chức năng này cần Crystal Report! Vui lòng cài đặt!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (System.IO.FileNotFoundException)
+            {
+                MessageBox.Show("Chức năng này cần Crystal Report! Vui lòng cài đặt!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (System.IO.FileLoadException)
+            {
+                MessageBox.Show("Chức năng này cần Crystal Report! Vui lòng cài đặt!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi in hóa đơn: " + ex.Message, "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void BtnHuy_Click(object sender, EventArgs e)

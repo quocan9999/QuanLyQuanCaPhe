@@ -503,16 +503,19 @@ AND hd.NgayLap <= @DenNgay
                 );
                 formIn.ShowDialog();
             }
+            catch (TypeInitializationException)
+            {
+                MessageBox.Show("Chức năng này cần Crystal Report! Vui lòng cài đặt!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
             catch (System.IO.FileNotFoundException)
             {
-                // Bắt lỗi thiếu thư viện Crystal Report
-                MessageBox.Show("Tính năng này cần Crystal Report!", "Thông báo",
+                MessageBox.Show("Chức năng này cần Crystal Report! Vui lòng cài đặt!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (System.IO.FileLoadException)
             {
-                // Bắt lỗi không thể load thư viện Crystal Report
-                MessageBox.Show("Tính năng này cần Crystal Report!", "Thông báo",
+                MessageBox.Show("Chức năng này cần Crystal Report! Vui lòng cài đặt!", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
